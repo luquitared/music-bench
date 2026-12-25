@@ -3,8 +3,10 @@
   "name": "music-bench",
   "compatibility_date": "2026-11-20",
   "observability": { "enabled": true },
-  // Static site only: built by build_site.py into web/
-  "assets": { "directory": "web", "html_handling": "auto-trailing-slash" },
+  // Static site, built by build_site.py into web/. The script only relays page-view counts (/e and /t.js).
+  "main": "worker/index.js",
+  "assets": { "directory": "web", "html_handling": "auto-trailing-slash", "run_worker_first": ["/e", "/t.js"] },
+  "services": [{ "binding": "TALLY", "service": "tally" }],
   "workers_dev": false,
   "routes": [{ "pattern": "musicbench.odapt.ai", "custom_domain": true }]
 }
